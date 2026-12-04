@@ -18,28 +18,16 @@ elseif (strtolower($_SESSION['UserType']) != 'student') {
     <title>Student Dashboard</title>
     
 
-     <?php include 'admin_css.php'; ?>
+     <?php include 'student_css.php'; ?>
 
     
 
 <body>
+     
+    <?php
 
-    <aside>
-        <ul>
-            <li>
-                <a href="student_profile.php">My Course</a>
-            </li>
-
-            <li>
-                <a href="view_student.php">My Result</a>
-            </li>
-        </ul>
-    </aside>
-
-    <div class="content">
-        <h1>Welcome to Student Dashboard</h1>
-        <p>Welcome, <?php echo htmlspecialchars($_SESSION['Username']); ?>!</p>
-    </div>
-
+    include 'student_sidebar.php';
+    ?>
+    
 </body>
 </html>

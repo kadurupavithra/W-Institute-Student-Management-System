@@ -15,63 +15,55 @@ elseif(strtolower($_SESSION['UserType']) != 'admin')
     exit();
 }
 
-$host = "localhost";
-$user = "root";
-$password = "";
-$db = "schoolproject";
+$host="localhost";
+$user="root";
+$password="";
+$db="schoolproject";
 
-$data = mysqli_connect($host, $user, $password, $db, 3307);
+$data=mysqli_connect($host,$user,$password,$db,3307);
 
-$sql = "SELECT * FROM courses ORDER BY id DESC";
-$result = mysqli_query($data, $sql);
+$sql="SELECT * FROM courses";
+$result=mysqli_query($data,$sql);
+
+// Delete Course
+if(isset($_GET['course_id']))
+{
+    $c_id=(int)$_GET['course_id'];
+
+    $sql2="DELETE FROM courses WHERE id='$c_id'";
+    $result2=mysqli_query($data,$sql2);
+
+    if($result2)
+    {
+        header("location:admin_view_course.php");
+        exit();
+    }
+}
+
+$sql="SELECT * FROM courses";
+$result=mysqli_query($data,$sql);
 
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
+    <title>View Courses</title>
 
-<meta charset="utf-8">
-<title>View Courses</title>
+    <?php include 'admin_css.php'; ?>
 
-<?php include 'admin_css.php'; ?>
+    <style type="text/css">
+    .table_th {
+        padding:20px;
+        font-size:20px;
+    }
 
-<style>
-
-.table_deg
-{
-    width:90%;
-    margin:auto;
-    margin-top:30px;
-    border-collapse:collapse;
-    text-align:center;
-}
-
-.th_deg
-{
-    background-color:skyblue;
-    padding:15px;
-    border:1px solid black;
-}
-
-.td_deg
-{
-    padding:15px;
-    border:1px solid black;
-}
-
-tr:nth-child(even)
-{
-    background-color:#d9f0fa;
-}
-
-tr:nth-child(odd)
-{
-    background-color:skyblue;
-}
-
-</style>
-
+    .table_td {
+        padding:20px;
+        background-color:skyblue;
+    }
+    </style>
 </head>
 
 <body>
@@ -79,66 +71,71 @@ tr:nth-child(odd)
 <?php include 'admin_sidebar.php'; ?>
 
 <div class="content">
+    <center>
 
-<center>
+    <h1>View All Courses</h1>
 
-<h1>View All Course Data</h1>
+    <table border="1px">
+        <tr>
+            <th class="table_th">Course Name</th>
+            <th class="table_th">Description</th>
+            <th class="table_th">Fees</th>
+            <th class="table_th">Duration</th>
+            <th class="table_th">Image</th>
+            <th class="table_th">Delete</th>
+            <th class="table_th">Update</th>
+        </tr>
 
-<table class="table_deg">
+        <?php
+        while($info=$result->fetch_assoc())
+        {
+        ?>
 
-<tr>
-    <th class="th_deg">Course ID</th>
-    <th class="th_deg">Course Name</th>
-    <th class="th_deg">Description</th>
-    <th class="th_deg">Fees</th>
-    <th class="th_deg">Duration</th>
-    <th class="th_deg">Image</th>
-</tr>
+        <tr>
+            <td class="table_td">
+                <?php echo htmlspecialchars($info['course_name']); ?>
+            </td>
 
-<?php
+            <td class="table_td">
+                <?php echo htmlspecialchars($info['description']); ?>
+            </td>
 
-while($info = mysqli_fetch_assoc($result))
-{
+            <td class="table_td">
+                <?php echo htmlspecialchars($info['fees']); ?>
+            </td>
 
-?>
+            <td class="table_td">
+                <?php echo htmlspecialchars($info['duration']); ?>
+            </td>
 
-<tr>
+            <td class="table_td">
+                <img height="100px" width="100px"
+                src="<?php echo htmlspecialchars($info['image']); ?>">
+            </td>
 
-<td class="td_deg">
-<?php echo $info['id']; ?>
-</td>
+            <td class="table_td">
+                <a onclick="return confirm('Are You Sure To Delete This Course?');"
+                class="btn btn-danger"
+                href="admin_view_course.php?course_id=<?php echo $info['id']; ?>">
+                Delete
+                </a>
+            </td>
 
-<td class="td_deg">
-<?php echo $info['course_name']; ?>
-</td>
+            <td class="table_td">
+                <a class="btn btn-primary"
+                href="admin_update_course.php?course_id=<?php echo $info['id']; ?>">
+                Update
+                </a>
+            </td>
+        </tr>
 
-<td class="td_deg">
-<?php echo $info['description']; ?>
-</td>
+        <?php
+        }
+        ?>
 
-<td class="td_deg">
-<?php echo $info['fees']; ?>
-</td>
+    </table>
 
-<td class="td_deg">
-<?php echo $info['duration']; ?>
-</td>
-
-<td class="td_deg">
-<img src="<?php echo htmlspecialchars(ltrim($info['image'], '/')); ?>"
-width="100px" height="100px">
-</td>
-
-</tr>
-
-<?php
-}
-?>
-
-</table>
-
-</center>
-
+    </center>
 </div>
 
 </body>

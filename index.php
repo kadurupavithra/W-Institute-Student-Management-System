@@ -27,8 +27,7 @@ $sql="SELECT*FROM teacher";
 
 $result=mysqli_query($data,$sql);
 
-$sql="SELECT * FROM teacher";
-$result=mysqli_query($data,$sql);
+
 
 $sql1="SELECT * FROM courses";
 $result1=mysqli_query($data,$sql1);
@@ -59,15 +58,17 @@ $result1=mysqli_query($data,$sql1);
 
     <!-- Navigation Bar -->
     <nav>
-        <label class="logo">W-School</label>
+    <label class="logo">
+        W-Institute - Where Learning Meets Innovation
+    </label>
 
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#admission">Admission</a></li>
-            <li><a href="login.php" class="btn btn-success">Login</a></li>
-        </ul>
-    </nav>
+    <ul>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="contact.php">Contact</a></li>
+        <li><a href="#admission">Admission</a></li>
+        <li><a href="login.php" class="btn btn-success">Login</a></li>
+    </ul>
+</nav>
 
     <!-- Main Image Section -->
     <div class="section1">
@@ -90,10 +91,10 @@ $result1=mysqli_query($data,$sql1);
             </div>
 
             <div class="col-md-8">
-                <h1>Welcome to W-School</h1>
+                <h1>Welcome to W-Institute</h1>
 
                 <p>
-                    W-School is committed to providing quality education
+                    W-Institute is committed to providing quality education
                     and creating a positive learning environment.
                     We encourage students to develop their knowledge,
                     skills, creativity and confidence.
@@ -249,7 +250,7 @@ $result1=mysqli_query($data,$sql1);
     <!-- Footer -->
     <footer id="contact">
         <h3 class="footer_text">
-            All Copyright Reserved by W-School
+            All Copyright Reserved by  W-Institute
         </h3>
     </footer>
 

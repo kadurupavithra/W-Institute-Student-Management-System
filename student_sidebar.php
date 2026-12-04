@@ -20,13 +20,10 @@
 			</li>
 
 			<li>
-				<a href="add_student.php">My Course</a>
+				<a href="my_course.php">My Course</a>
 			</li>
 
-			<li>
-				<a href="view_student.php">My Result</a>
-			</li>
-
+			
 
 		</ul>
 

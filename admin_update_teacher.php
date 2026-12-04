@@ -57,23 +57,23 @@ if($_GET['teacher_id'])
             WHERE id='$id'";
             }
             
-            }
+
 
            $result2=mysqli_query($data,$sql2);
 
            if($result2)
             {
-                echo "Update Successfully";
-
-                // header("refresh:2;url=view_teacher.php");
+                 echo  " <script type='text/javascript'>
+                 alert('Upadate successfully'); 
+                </script>" ;
             }
 
             else
             {
                 echo "Update Failed: " . mysqli_error($data);
             }
-
         }
+        
 
 
 ?>

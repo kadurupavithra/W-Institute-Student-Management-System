@@ -14,141 +14,106 @@ elseif(strtolower($_SESSION['UserType']) != 'admin')
     exit();
 }
 
-$host="localhost";
-$user="root";
-$password="";
-$db="schoolproject";
 
-$data=mysqli_connect($host,$user,$password,$db,3307);
+$host = "localhost";
+$user = "root";
+$password = "";
+$db = "schoolproject";
 
-if(!$data)
+$data = mysqli_connect($host, $user, $password, $db, 3307);
+
+
+// Fetch student ID
+if(isset($_GET['student_id']))
 {
-    die("Connection failed: ".mysqli_connect_error());
+    $id=$_GET['student_id'];
+}
+elseif(isset($_POST['student_id']))
+{
+    $id=$_POST['student_id'];
+}
+else
+{
+    die("Student ID Missing");
 }
 
-// Get student ID
-if(!isset($_GET['id']))
-{
-    header("location:view_student.php");
-    exit();
-}
-
-$id=(int)$_GET['id'];
 
 // Fetch student details
-$sql="SELECT * FROM user
-      WHERE id=? AND LOWER(UserType)='student'";
+$sql="SELECT * FROM user WHERE id ='$id'";
+$result=mysqli_query($data,$sql);
 
-$stmt=mysqli_prepare($data,$sql);
-mysqli_stmt_bind_param($stmt,"i",$id);
-mysqli_stmt_execute($stmt);
+$info=$result->fetch_assoc();
 
-$result=mysqli_stmt_get_result($stmt);
-$info=mysqli_fetch_assoc($result);
 
-if(!$info)
-{
-    die("Student not found");
-}
+// Fetch courses
+$course_sql="SELECT * FROM courses";
+$course_result=mysqli_query($data,$course_sql);
 
-// Update student details
 
 if(isset($_POST['update_student']))
 {
-    $username = $_POST['username'];
-    $email = $_POST['email'];
-    $phone = $_POST['phone'];
-    $new_password = $_POST['password'];
+    $name=$_POST['name'];
+    $email=$_POST['email'];
+    $phone=$_POST['phone'];
+    $password=$_POST['password'];
+    $course_id=$_POST['course_id'];
 
-    if(!empty($new_password))
+    $query="UPDATE user SET
+    Username='$name',
+    Email='$email',
+    Phone='$phone',
+    Password='$password',
+    course_id='$course_id'
+    WHERE id='$id'";
+
+    $result2=mysqli_query($data,$query);
+
+    if($result2)
     {
-        $hashed_password = password_hash(
-            $new_password,
-            PASSWORD_DEFAULT
-        );
-
-        $sql = "UPDATE user SET
-                Username=?,
-                Email=?,
-                Phone=?,
-                Password=?
-                WHERE id=? AND LOWER(UserType)='student'";
-
-        $stmt = mysqli_prepare($data, $sql);
-
-        mysqli_stmt_bind_param(
-            $stmt,
-            "ssssi",
-            $username,
-            $email,
-            $phone,
-            $hashed_password,
-            $id
-        );
-    }
-    else
-    {
-        $sql = "UPDATE user SET
-                Username=?,
-                Email=?,
-                Phone=?
-                WHERE id=? AND LOWER(UserType)='student'";
-
-        $stmt = mysqli_prepare($data, $sql);
-
-        mysqli_stmt_bind_param(
-            $stmt,
-            "sssi",
-            $username,
-            $email,
-            $phone,
-            $id
-        );
-    }
-
-    if(mysqli_stmt_execute($stmt))
-    {
-        header("location:view_student.php");
+        echo "<script type='text/javascript'>
+        alert('Update successfully');
+        window.location='view_student.php';
+        </script>";
         exit();
     }
+
     else
     {
-        echo "Update Failed";
+        echo "Update Failed: " . mysqli_error($data);
     }
+
 }
 
-
 ?>
+
 
 <!DOCTYPE html>
 <html>
 <head>
 
-    <title>Update Student</title>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
 
-    <?php include 'admin_css.php'; ?>
+    <?php
+    include 'admin_css.php';
+    ?>
 
-    <style>
+    <style type="text/css">
 
-   
-.div_deg {
-    background-color: skyblue;
-    width: 400px;
-    padding: 50px 30px;
-    margin: 30px auto;
-}
+        label{
+            display: inline-block;
+            text-align: right;
+            width: 100px;
+            padding-top:10px;
+            padding-bottom:10px;
+        }
 
-label {
-    display: inline-block;
-    width: 100px;
-    padding: 10px;
-    text-align: right;
-}
-
-input {
-    margin-bottom: 10px;
-}
-
+        .div_deg {
+            background-color: skyblue;
+            width: 400px;
+            padding-top:70px;
+            padding-bottom:70px;
+        }
 
     </style>
 
@@ -156,55 +121,96 @@ input {
 
 <body>
 
-<?php include 'student_sidebar.php'; ?>
+    <?php
+    include 'admin_sidebar.php';
+    ?>
 
-<div class="content">
+    <div class="content">
 
-    <center>
+        <center>
 
-        <h1>Update Student</h1>
+            <h1>Upadate Student</h1>
 
-        
-<div class="div_deg">
+            <div class="div_deg">
 
-    <form method="POST">
+                <form action="#" method="POST">
 
-        <div>
-            <label>Username</label>
-            <input type="text" name="username"
-            value="<?php echo htmlspecialchars($info['Username']); ?>" required>
-        </div>
+                    <input type="hidden" name="student_id"
+                    value="<?php echo $id; ?>">
 
-        <div>
-            <label>Email</label>
-            <input type="email" name="email"
-            value="<?php echo htmlspecialchars($info['Email']); ?>" required>
-        </div>
+                    <div>
+                        <label>Username</label>
+                        <input type="text" name="name"
+                        value="<?php echo htmlspecialchars($info['Username']); ?>" required>
+                    </div>
 
-        <div>
-            <label>Phone</label>
-            <input type="text" name="phone"
-            value="<?php echo htmlspecialchars($info['Phone']); ?>" required>
-        </div>
+                    <div>
+                        <label>Email</label>
+                        <input type="email" name="email"
+                        value="<?php echo htmlspecialchars($info['Email']); ?>" required>
+                    </div>
 
-        <div>
-            <label>Password</label>
-            <input type="password" name="password"
-            placeholder="New password (optional)">
-        </div>
+                    <div>
+                        <label>phone</label>
+                        <input type="number" name="phone"
+                        value="<?php echo htmlspecialchars($info['Phone']); ?>" required>
+                    </div>
 
-        <div>
-            <input type="submit"
-            name="update_student"
-            value="Update"
-            class="btn btn-success">
-        </div>
+                    <div>
+                        <label>Password</label>
+                        <input type="text" name="password"
+                        value="<?php echo htmlspecialchars($info['Password']); ?>">
+                    </div>
 
-    </form>
+                    <div>
 
-</div>
-</center>
-</div>
+                        <label>Course</label>
+
+                        <select name="course_id" required>
+
+                            <option value="">Select Course</option>
+
+                            <?php
+                            while($row=mysqli_fetch_assoc($course_result))
+                            {
+                            ?>
+
+                            <option value="<?php echo $row['id']; ?>"
+                            <?php
+                            if($info['course_id']==$row['id'])
+                            {
+                                echo "selected";
+                            }
+                            ?>>
+
+                                <?php echo htmlspecialchars($row['course_name']); ?>
+
+                            </option>
+
+                            <?php
+                            }
+                            ?>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <input type="submit"
+                        class="btn btn-success"
+                        name="update_student"
+                        value="update_student">
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </center>
+
+    </div>
 
 </body>
 </html>

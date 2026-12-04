@@ -48,6 +48,35 @@ $result=mysqli_query($data,$sql);
 
     ?>
 
+    <style>
+
+    table {
+        border-collapse: collapse;
+        width: 90%;
+        margin-top: 20px;
+    }
+
+    th {
+        padding: 20px;
+        font-size: 15px;
+        background-color: #34495e;
+        color: white;
+        border: 1px solid #263746;
+    }
+
+    td {
+        padding: 20px;
+        background-color: skyblue;
+        color: #333;
+        border: 1px solid #263746;
+    }
+
+    tr:hover td {
+        background-color: #b3e5fc;
+    }
+
+</style>
+
 	
 </head>
 <body>

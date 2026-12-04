@@ -3,52 +3,80 @@
 
 session_start();
 
-// Check student login
-if(!isset($_SESSION['Username']))
-{
+if (!isset($_SESSION['Username'])) {
     header("location:login.php");
     exit();
 }
-elseif(strtolower($_SESSION['UserType']) != 'student')
-{
+elseif (strtolower($_SESSION['UserType']) != 'student') {
     header("location:login.php");
     exit();
 }
 
 // Database connection
-$host="localhost";
-$user="root";
-$password="";
-$db="schoolproject";
+$host = "localhost";
+$user = "root";
+$password = "";
+$db = "schoolproject";
 
-$data=mysqli_connect($host,$user,$password,$db,3307);
+$data = mysqli_connect($host, $user, $password, $db, 3307);
 
-if(!$data)
-{
-    die("Connection failed: ".mysqli_connect_error());
+if (!$data) {
+    die("Connection Failed: " . mysqli_connect_error());
 }
 
-// Get logged-in student details
-$username=$_SESSION['Username'];
+$username = $_SESSION['Username'];
 
-$sql="SELECT id, Username, Email, Phone
-      FROM user
-      WHERE Username=? AND LOWER(UserType)='student'
-      LIMIT 1";
+$sql = "SELECT * FROM user WHERE Username='$username'";
+$result = mysqli_query($data, $sql);
 
-$stmt=mysqli_prepare($data,$sql);
+$info = mysqli_fetch_assoc($result);
 
-mysqli_stmt_bind_param($stmt,"s",$username);
-
-mysqli_stmt_execute($stmt);
-
-$result=mysqli_stmt_get_result($stmt);
-
-$info=mysqli_fetch_assoc($result);
-
-if(!$info)
-{
+if (!$info) {
     die("Student details not found");
+}
+
+// Update student details
+if (isset($_POST['update_student'])) {
+
+    $name = mysqli_real_escape_string($data, $_POST['name']);
+    $email = mysqli_real_escape_string($data, $_POST['email']);
+    $phone = mysqli_real_escape_string($data, $_POST['phone']);
+
+    $query = "UPDATE user SET
+              Username='$name',
+              Email='$email',
+              Phone='$phone'
+              WHERE Username='$username'";
+
+    // Update password only if entered
+    if (!empty($_POST['password'])) {
+
+        $pass = mysqli_real_escape_string($data, $_POST['password']);
+
+        $query = "UPDATE user SET
+                  Username='$name',
+                  Email='$email',
+                  Phone='$phone',
+                  Password='$pass'
+                  WHERE Username='$username'";
+    }
+
+    $result2 = mysqli_query($data, $query);
+
+    if ($result2) {
+
+        $_SESSION['Username'] = $name;
+
+        echo "<script>
+              alert('Profile Updated Successfully');
+              window.location='student_profile.php';
+              </script>";
+        exit();
+
+    }
+    else {
+        echo "Update Failed: " . mysqli_error($data);
+    }
 }
 
 ?>
@@ -57,37 +85,26 @@ if(!$info)
 <html>
 <head>
 
-    <meta charset="utf-8">
-    <title>My Profile</title>
+    <title>Student Profile</title>
 
-    <?php include 'admin_css.php'; ?>
+    <?php include 'student_css.php'; ?>
 
     <style>
 
-    .content {
-        margin-left: 220px;
-        width: calc(100% - 220px);
-        padding: 30px;
-        box-sizing: border-box;
-    }
+        .div_deg {
+            background-color: skyblue;
+            width: 450px;
+            padding: 40px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
 
-    h1 {
-        text-align: center;
-        margin: 30px 0;
-    }
-
-    .profile_deg {
-        background-color: skyblue;
-        width: 400px;
-        padding: 40px;
-        margin: 30px auto;
-        text-align: center;
-    }
-
-    .profile_deg p {
-        font-size: 16px;
-        margin: 20px;
-    }
+        label {
+            display: inline-block;
+            text-align: right;
+            width: 100px;
+            padding: 10px;
+        }
 
     </style>
 
@@ -95,38 +112,63 @@ if(!$info)
 
 <body>
 
-    <!-- Student Sidebar -->
     <?php include 'student_sidebar.php'; ?>
 
     <div class="content">
 
-        <h1>My Profile</h1>
+        <center>
 
-        <div class="profile_deg">
+            <h1>My Profile</h1>
 
-            <h2>Student Details</h2>
+            <div class="div_deg">
 
-            <p>
-                <b>Username:</b>
-                <?php echo htmlspecialchars($info['Username']); ?>
-            </p>
+                <form action="" method="POST">
 
-            <p>
-                <b>Email:</b>
-                <?php echo htmlspecialchars($info['Email']); ?>
-            </p>
+                    <div>
+                        <label>Username</label>
 
-            <p>
-                <b>Phone:</b>
-                <?php echo htmlspecialchars($info['Phone']); ?>
-            </p>
+                        <input type="text" name="name"
+                        value="<?php echo htmlspecialchars($info['Username']); ?>"
+                        required>
+                    </div>
 
-            <a href="student_update_profile.php"
-               class="btn btn-primary">
-                Update Profile
-            </a>
+                    <div>
+                        <label>Email</label>
 
-        </div>
+                        <input type="email" name="email"
+                        value="<?php echo htmlspecialchars($info['Email']); ?>"
+                        required>
+                    </div>
+
+                    <div>
+                        <label>Phone</label>
+
+                        <input type="number" name="phone"
+                        value="<?php echo htmlspecialchars($info['Phone']); ?>"
+                        required>
+                    </div>
+
+                    <div>
+                        <label>Password</label>
+
+                        <input type="password" name="password"
+                        placeholder="Enter new password">
+                    </div>
+
+                    <br>
+
+                    <div>
+                        <input type="submit"
+                        class="btn btn-primary"
+                        name="update_student"
+                        value="Submit">
+                    </div>
+
+                </form>
+
+            </div>
+
+        </center>
 
     </div>
 
