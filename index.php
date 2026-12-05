@@ -197,55 +197,140 @@ $result1=mysqli_query($data,$sql1);
 </div>
 
 
-    <!-- Admission Form -->
-    <center>
-        <h1 class="adm" id="admission">Admission Form</h1>
-    </center>
+    
+<!-- Admission Form -->
 
-    <div class="admission_form">
+<center>
+    <h1 class="adm" id="admission">Admission Form</h1>
+</center>
 
-        <form action="data_check.php" method="POST">
+<div class="admission_form">
 
-            <div class="adm_int">
-                <label class="label_text">Name</label>
+    <form action="data_check.php" method="POST">
 
-                <input class="input_deg"
-                type="text" name="name"
-                placeholder="Enter your name" required>
+        <div class="adm_int">
+            <label class="label_text">Name</label>
+
+            <input class="input_deg"
+                   type="text"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+        </div>
+
+        <div class="adm_int">
+            <label class="label_text">Email</label>
+
+            <input class="input_deg"
+                   type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="adm_int">
+            <label class="label_text">Phone</label>
+
+            <input class="input_deg"
+                   type="tel"
+                   name="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   required>
+        </div>
+
+        <!-- Course Selection -->
+
+        <div class="adm_int">
+
+            <label class="label_text">Select Course</label>
+
+            <select class="input_deg"
+                    name="course_id"
+                    id="course"
+                    onchange="showFee()"
+                    required>
+
+                <option value="">Select Your Course</option>
+
+                <?php
+
+                $course_options = mysqli_query(
+                    $data,
+                    "SELECT id, course_name, fees FROM courses"
+                );
+
+                while ($course = mysqli_fetch_assoc($course_options)) {
+
+                ?>
+
+                    <option
+                        value="<?php echo $course['id']; ?>"
+                        data-fee="<?php echo $course['fees']; ?>">
+
+                        <?php echo htmlspecialchars($course['course_name']); ?>
+
+                    </option>
+
+                <?php } ?>
+
+            </select>
+
+        </div>
+
+        <!-- Course Fee -->
+
+        <div class="adm_int">
+
+            <label class="label_text">Course Fee</label>
+
+            <div class="fee-box">
+                ₹<span id="fee">0</span>
             </div>
 
-            <div class="adm_int">
-                <label class="label_text">Email</label>
+        </div>
 
-                <input class="input_deg"
-                type="email" name="email"
-                placeholder="Enter your email" required>
-            </div>
+        <div class="adm_int">
 
-            <div class="adm_int">
-                <label class="label_text">Phone</label>
+            <label class="label_text">Message</label>
 
-                <input class="input_deg"
-                type="tel" name="phone"
-                placeholder="Enter your phone number" required>
-            </div>
+            <textarea class="input_txt"
+                      name="message"
+                      placeholder="Enter your message"></textarea>
 
-            <div class="adm_int">
-                <label class="label_text">Message</label>
+        </div>
 
-                <textarea class="input_txt"
-                name="message"
-                placeholder="Enter your message"></textarea>
-            </div>
+        <div class="adm_int">
 
-            <div class="adm_int">
-                <input class="btn btn-primary"
-                id="submit" type="submit" value="Apply" name="apply">
-            </div>
+            <input class="btn btn-primary"
+                   id="submit"
+                   type="submit"
+                   value="Apply & Proceed to Payment"
+                   name="apply">
 
-        </form>
+        </div>
 
-    </div>
+    </form>
+
+</div>
+
+<script>
+
+function showFee() {
+
+    var course = document.getElementById("course");
+
+    var selected = course.options[course.selectedIndex];
+
+    var fee = selected.getAttribute("data-fee");
+
+    document.getElementById("fee").innerText =
+        fee ? Number(fee).toLocaleString("en-IN") : "0";
+
+}
+
+</script>
 
     <!-- Footer -->
     <footer id="contact">

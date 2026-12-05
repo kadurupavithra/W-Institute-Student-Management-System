@@ -1,69 +1,117 @@
+
+<?php
+session_start();
+
+$loginMessage = $_SESSION['loginMessage'] ?? '';
+unset($_SESSION['loginMessage']);
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>Login Form</title>
 
-	<link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8">
+    <title>Login Form</title>
 
-	<!-- Latest compiled and minified CSS -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" href="Style.css">
 
-<!-- Optional theme -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <link rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 
-<!-- Latest compiled and minified JavaScript -->
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+    <style>
+
+        .back-home {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .back-home:hover {
+            background-color: #0d4775;
+            color: white;
+            text-decoration: none;
+        }
+
+    </style>
+
 </head>
-<body background="playground.jpg" class="body_deg">
 
-	<center>
-		
+<body class="body_deg">
 
-		<div class="form_deg">
+<div class="main-container">
 
-			<center class="title_deg">
-				Login Form
+    <!-- BACK TO HOME BUTTON -->
 
-				<h4>
-					<?php 
+    <a href="index.php" class="back-home">
+        ← Back to Home
+    </a>
 
-					error_reporting(0);
-					session_start();
-					session_destroy();
-			
-				echo $_SESSION['loginMessage'];
-			
+    <h1 class="main-title">LOGIN / SIGNUP FORM</h1>
 
-					?>
+    <p class="subtitle">Student Management System</p>
 
-				</h4>
-			</center>
-			
-			<form action="login_check.php" method="POST" class="login_form">
-				
-				<div>
-					<label class="label_deg">Username</label>
-					<input type="text" name="username">
-				</div>
+    <div class="form-container">
 
-				<div>
-					<label class="label_deg">Password</label>
-					<input type="Password" name="password">
-				</div>
+        <!-- LOGIN SECTION -->
 
-				<div>
-					
-					<input class="btn btn-primary" type="submit" name="submit" value="Login">
-				</div>
+        <div class="login-section">
 
-			</form>
+            <h2>Sign In</h2>
 
+            <p>or use your account</p>
 
-		</div>
+            <?php if($loginMessage != '') { ?>
 
-	</center>
+                <h4 class="error-message">
+                    <?php echo htmlspecialchars($loginMessage); ?>
+                </h4>
+
+            <?php } ?>
+
+            <form action="login_check.php"
+                  method="POST"
+                  class="login_form">
+
+                <input type="text"
+                       name="username"
+                       placeholder="Username"
+                       required>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+
+                <button type="submit" name="submit">
+                    LOGIN
+                </button>
+
+                <p>
+                    <a href="student_reset_password.php">
+                        Forgot Student Password?
+                    </a>
+                </p>
+
+            </form>
+
+            <p class="bottom-text">
+
+                Don't have an account?
+
+                <a href="signup.php">Sign Up</a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
-

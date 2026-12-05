@@ -3,54 +3,105 @@
 
 session_start();
 
-$host = "localhost";
-$user = "root";
-$password = "";
-$db = "schoolproject";
+$conn = mysqli_connect(
+    "localhost",
+    "root",
+    "",
+    "schoolproject",
+    3307
+);
 
-// Connect to MySQL
-$data = mysqli_connect($host, $user, $password, $db, 3307);
-
-if (!$data) {
-    die("Connection error: " . mysqli_connect_error());
+if (!$conn) {
+    die("Database connection failed");
 }
 
-// Check form submission
-if (isset($_POST['apply'])) {
+if (!isset($_POST['apply'])) {
+    header("Location: index.php#admission");
+    exit();
+}
 
-    $data_name = $_POST['name'];
-    $data_email = $_POST['email'];
-    $data_phone = $_POST['phone'];
-    $data_message = $_POST['message'];
+// Get student details
 
-    // Insert data using prepared statement
-    $sql = "INSERT INTO admission (name, email, phone, message)
-            VALUES (?, ?, ?, ?)";
+$name = trim($_POST['name']);
+$email = trim($_POST['email']);
+$phone = trim($_POST['phone']);
+$message = trim($_POST['message']);
+$course_id = (int)$_POST['course_id'];
 
-    $stmt = mysqli_prepare($data, $sql);
+// Validate details
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "ssss",
-        $data_name,
-        $data_email,
-        $data_phone,
-        $data_message
+if (
+    $name == "" ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    !preg_match('/^[0-9]{10}$/', $phone) ||
+    $course_id <= 0
+) {
+    die("Please enter valid admission details.");
+}
+
+// Get course fee from database
+
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT id, course_name, fees
+     FROM courses
+     WHERE id = ?"
+);
+
+mysqli_stmt_bind_param($stmt, "i", $course_id);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+
+$course = mysqli_fetch_assoc($result);
+
+if (!$course) {
+    die("Invalid course selected.");
+}
+
+$amount = (float)$course['fees'];
+
+if ($amount <= 0) {
+    die("Invalid course fee.");
+}
+
+// Save admission with Pending payment
+
+$stmt = mysqli_prepare(
+    $conn,
+    "INSERT INTO admission
+    (name, email, phone, message, course_id,
+     amount, payment_status)
+    VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
+);
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "ssssid",
+    $name,
+    $email,
+    $phone,
+    $message,
+    $course_id,
+    $amount
+);
+
+if (mysqli_stmt_execute($stmt)) {
+
+    $admission_id = mysqli_insert_id($conn);
+
+    $_SESSION['demo_admission_id'] = $admission_id;
+
+    header(
+        "Location: demo_payment.php?id=" . $admission_id
     );
 
-    $result = mysqli_stmt_execute($stmt);
+    exit();
 
-    if ($result) {
+} else {
 
-        $_SESSION['message'] = "Your application sent successfully";
+    die("Admission failed: " . mysqli_error($conn));
 
-        header("Location: index.php");
-        exit();
-
-    } else {
-
-        echo "Apply Failed: " . mysqli_error($data);
-    }
 }
 
 ?>

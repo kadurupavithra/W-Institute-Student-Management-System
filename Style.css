@@ -1,259 +1,144 @@
-
-/* Universal Selector */
 * {
-    padding: 0;
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-/* Navigation Bar */
-nav {
-    position: fixed;
-    top: 0;
-    background-color: skyblue;
-    height: 70px;
-    width: 100%;
-    z-index: 10;
-}
-
-/* Logo */
-.logo {
-    font-size: 25px;
-    position: relative;
-    left: 5%;
-    color: white;
-    font-weight: bold;
-    line-height: 70px;
-}
-
-/* Navigation List */
-nav ul {
-    position: relative;
-    float: right;
-    margin-right: 20px;
-}
-
-nav ul li {
-    display: inline-block;
-    line-height: 70px;
-    margin: 0 5px;
-}
-
-nav ul li a {
-    text-decoration: none;
-    color: white;
-    font-size: 17px;
-}
-
-/* Main Image */
-.main_img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-}
-
-.section1 {
-    padding-top: 70px;
-    position: relative;
-}
-
-/* Image Text */
-.img_text {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    background-color: midnightblue;
-    padding: 15px 20px;
-    font-size: 35px;
-    text-align: center;
-}
-
-/* Welcome Section */
-.welcome {
-    padding-top: 70px;
-    padding-bottom: 30px;
-}
-
-.welcome_img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-}
-
-.welcome p {
-    font-size: 16px;
-    line-height: 1.8;
-    text-align: justify;
-}
-
-/* Teacher and Course Images */
-.teacher {
-    width: 90%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.container p {
-    padding-top: 10px;
-    font-size: 15px;
-}
-
-/* Section Headings */
-center h1 {
-    padding-top: 30px;
-    padding-bottom: 20px;
-}
-
-/* Admission Heading */
-.adm {
-    padding-top: 30px;
-    padding-bottom: 30px;
-}
-
-/* Admission Form */
-.admission_form {
-    text-align: center;
-    padding-bottom: 40px;
-}
-
-.adm_int {
-    padding-top: 15px;
-}
-
-/* Labels */
-.label_text {
-    display: inline-block;
-    width: 100px;
-    text-align: right;
-    padding-right: 10px;
-}
-
-/* Input Fields */
-.input_deg {
-    width: 30%;
-    height: 40px;
-    border-radius: 25px;
-    border: 1px solid blue;
-    padding: 10px;
-}
-
-/* Textarea */
-.input_txt {
-    width: 30%;
-    height: 120px;
-    border-radius: 15px;
-    border: 1px solid blue;
-    padding: 10px;
-    vertical-align: middle;
-}
-
-/* Submit Button */
-#submit {
-    width: 15%;
-    margin-left: 100px;
-}
-
-/* Footer */
-footer {
-    background-color: black;
-    height: 70px;
-    width: 100%;
-}
-
-.footer_text {
-    text-align: center;
-    color: white;
-    padding-top: 22px;
-    font-size: 18px;
-}
-
-/* Login Page CSS */
-.form_deg {
-    padding-top: 200px;
-}
-
-.label_deg {
-    display: inline-block;
-    color: skyblue;
-    width: 100px;
-    text-align: right;
-    padding-top: 10px;
-    padding-bottom: 10px;
-}
-
-.login_form {
-    background-color: black;
-    width: 400px;
-    padding: 70px 20px;
-}
-
-.title_deg {
-    background-color: skyblue;
-    color: white;
-    text-align: center;
-    font-weight: bold;
-    width: 400px;
-    padding: 10px;
-    font-size: 20px;
-}
 .body_deg {
-    /* background-image: url("playground.jpg"); */
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
+    background: black;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+.main-container {
+    width: 85%;
+    max-width: 1100px;
+}
 
+.main-title {
+    color: white;
+    text-align: center;
+    font-size: 45px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
 
-/* Responsive Design */
-@media screen and (max-width: 768px) {
+.subtitle {
+    color: white;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 45px;
+}
 
-    nav {
-        height: auto;
-        min-height: 70px;
+.form-container {
+    display: flex;
+    min-height: 430px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.login-section {
+    width: 50%;
+    background: white;
+    text-align: center;
+    padding: 45px;
+}
+
+.login-section h2 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.login_form input {
+    width: 90%;
+    padding: 13px;
+    margin: 12px 0;
+    border: none;
+    background: #eee;
+    border-radius: 5px;
+}
+
+.login_form button {
+    width: 75%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ff512f;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.bottom-text {
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.bottom-text a {
+    color: #ed174c;
+    font-weight: bold;
+}
+
+.signup-section {
+    width: 50%;
+    background: linear-gradient(135deg, #ff512f, #ed008c);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.signup-section h2 {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.signup-section p {
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+.signup-btn {
+    color: white;
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 13px 45px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signup-btn:hover {
+    background: white;
+    color: #ed008c;
+    text-decoration: none;
+}
+
+.error-message {
+    color: red;
+}
+
+@media(max-width: 768px) {
+    .form-container {
+        flex-direction: column;
     }
 
-    .logo {
-        left: 10px;
-        font-size: 20px;
-    }
-
-    nav ul {
-        float: none;
-        margin: 0;
-        text-align: center;
-    }
-
-    nav ul li {
-        margin: 0 4px;
-        line-height: 45px;
-    }
-
-    nav ul li a {
-        font-size: 14px;
-    }
-
-    .img_text {
-        font-size: 20px;
-        width: 85%;
-    }
-
-    .input_deg,
-    .input_txt {
-        width: 65%;
-    }
-    
-    #submit {
-        width: 30%;
-        margin-left: 0;
-  
-    }
-
-    .teacher {
+    .login-section,
+    .signup-section {
         width: 100%;
-        margin-bottom: 15px;
+    }
+
+    .main-title {
+        font-size: 25px;
     }
 }
+
+
+/* Teacher Images */

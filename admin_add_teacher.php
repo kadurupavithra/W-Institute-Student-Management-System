@@ -37,10 +37,7 @@ if(isset($_POST['add_teacher']))
 
     $result=mysqli_query($data,$sql);
 
-    // if($result)
-    //     {
-    //         header('location:admin_add_teacher.php');
-    //     }
+    
 
         if($result)
             {
@@ -58,10 +55,6 @@ if(isset($_POST['add_teacher']))
 
     
 }
-
-// $sql="SELECT * FROM admission";
-
-// $result=mysqli_query($data,$sql);
 
 ?>
 
