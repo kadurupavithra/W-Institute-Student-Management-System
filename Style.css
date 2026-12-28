@@ -141,4 +141,139 @@
 }
 
 
-/* Teacher Images */
+/* HOME PAGE NAVBAR */
+
+nav {
+    width: 100%;
+    background: #1c1c1c;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+}
+
+nav .logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MAIN IMAGE */
+
+.section1 {
+    width: 100%;
+    position: relative;
+    text-align: center;
+}
+
+.main_img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.img_text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* WELCOME */
+
+.welcome {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.welcome_img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* TEACHERS AND COURSES */
+
+.teacher {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    margin-top: 20px;
+}
+
+/* ADMISSION FORM */
+
+.admission_form {
+    width: 60%;
+    margin: 30px auto;
+}
+
+.adm_int {
+    margin-bottom: 20px;
+}
+
+.label_text {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.input_deg, .input_txt {
+    width: 100%;
+    padding: 12px;
+}
+
+.input_txt {
+    min-height: 100px;
+}
+
+.fee-box {
+    padding: 12px;
+    background: #eee;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main_img {
+        height: 280px;
+    }
+
+    .admission_form {
+        width: 90%;
+    }
+}
+

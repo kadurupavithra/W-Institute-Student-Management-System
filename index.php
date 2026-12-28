@@ -47,11 +47,10 @@ $result1=mysqli_query($data,$sql1);
 
     <title>Student Management System</title>
 
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet"
-    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
